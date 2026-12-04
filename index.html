@@ -53,29 +53,157 @@ button:focus{outline:2px solid #ffdfa8;outline-offset:3px}
 @supports not (display:grid){body{display:block}#app{display:block;margin:0 auto;max-width:560px}.seal,.check{display:flex;align-items:center;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.scene .paw,.scene .tail,.scene .eyes,.scene .body,.scene .freepaw,.scene .badge,.scene .character,.scene .leg1,.scene .leg2{animation:none!important}.show .task{opacity:1}.leaving .character{opacity:0}}
 .no-script{color:#f3dfb9;font-size:14px;line-height:1.5;margin:16px auto;max-width:42ch}
+
+/* Bonus letter: one responsive section, independent of the animation layout. */
+[hidden]{display:none!important}
+#special{grid-column:1/-1;position:relative;z-index:1;width:100%;max-width:560px;min-width:0;margin:20px auto 0;padding:24px 18px;border:1px solid rgba(243,223,185,.18);border-radius:20px;background:radial-gradient(ellipse at 50% 20%,#2b4052,#172637 70%);animation:appear .65s ease both;overflow-wrap:anywhere;}
+#special .letter-kicker{font-size:10px;letter-spacing:1.6px;color:#aebdcb;line-height:1.5}
+#special .envelope{display:block;width:100%;max-width:230px;height:auto;margin:8px auto 0;overflow:visible}
+#special h2{color:#f4dfbb;font-size:26px;font-size:clamp(22px,4.5vw,29px);line-height:1.2;margin:8px auto 14px;max-width:24ch}
+#special p{margin:0 auto 18px;max-width:36ch}
+#special .letter-paper{padding:18px 14px;margin:6px auto 18px;border:1px solid rgba(243,223,185,.2);border-radius:12px;background:#fff3df;color:#493b2b;animation:appear .45s ease both;max-width:390px}
+#special .letter-paper p{color:#493b2b;margin:0 auto 12px;line-height:1.6}
+#special .letter-paper .letter-line{font-size:20px;font-weight:650;line-height:1.3}
+#special .letter-sign{border-top:1px solid #d5bd98;padding-top:12px;font:italic 19px Georgia,serif;color:#775739}
+#special .closed-art,#special .open-art{transition:opacity .25s ease}
+#special .open-art{opacity:0}
+#special.is-open .open-art{opacity:1}
+#special.is-open .closed-art{opacity:0}
+#special .action{max-width:350px}
+@media (max-width:360px){#special{padding:18px 12px}#special .letter-paper{padding:14px 10px}}
+@media (orientation:landscape) and (max-height:550px){#special{margin:8px auto 0;padding:16px}#special .envelope{max-width:165px}}
+
+
+/* Gentle motion and optional, user-triggered purring. */
+.cat-touch{display:block;width:100%;padding:0;border:0;border-radius:20px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cat-touch:disabled{cursor:default}
+.cat-touch:focus-visible{outline:2px solid #ffdfa8;outline-offset:3px}
+.cat-hint{font-size:11px;line-height:1.4;color:#a6b8ca;margin:2px 0 8px;min-height:1.4em;transition:color .25s ease}
+.scene.purring .cat-hint{color:#f3dfb9}
+.cat-touch .character{transform-box:view-box}
+.cat-breath{transform-box:view-box;transform-origin:180px 267px;animation:softBreath 3.8s ease-in-out infinite}
+.body{animation:none}
+@keyframes softBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.015)}}
+.paw,.goodbye .paw,.taking .paw{animation:softWave 2.9s ease-in-out infinite}
+@keyframes softWave{0%,100%{transform:rotate(0)}18%{transform:rotate(9deg)}39%{transform:rotate(-11deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
+.tail{animation:softTail 4.6s ease-in-out infinite}
+@keyframes softTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.eyes{animation:softBlink 6.1s infinite;transition:opacity .18s ease}
+@keyframes softBlink{0%,39%,44%,76%,81%,100%{transform:scaleY(1)}41%,42%,78%,79%{transform:scaleY(.08)}}
+.happy-eyes{opacity:0;transition:opacity .18s ease}
+.purring .eyes{opacity:0}.purring .happy-eyes{opacity:1}
+.purr-heart{opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.purring .purr-heart{animation:floatHeart 2.8s ease-out both}
+.purring .purr-heart.second{animation-delay:.22s}
+@keyframes floatHeart{0%{opacity:0;transform:translateY(12px) scale(.5)}17%{opacity:.9;transform:translateY(0) scale(1)}65%{opacity:.8}100%{opacity:0;transform:translateY(-28px) scale(.85)}}
+.taking .freepaw{animation:gentleTake 1.65s ease-in-out both}
+@keyframes gentleTake{0%,100%{transform:rotate(0)}35%,61%{transform:rotate(71deg)}}
+.taking .badge{animation:gentleBadge 1.65s ease-in-out both}
+@keyframes gentleBadge{0%,37%{transform:translate(0,0);opacity:1}72%{transform:translate(21px,28px) rotate(16deg);opacity:1}100%{transform:translate(30px,58px) rotate(28deg);opacity:0}}
+.leaving .character{animation:gentleWalk 2.5s cubic-bezier(.45,.08,.52,1) forwards}
+@keyframes gentleWalk{0%{transform:translateX(0);opacity:1}78%{opacity:1}100%{transform:translateX(450px);opacity:0}}
+.leaving .cat-breath{animation:walkBounce .55s ease-in-out infinite}
+@keyframes walkBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.leaving .paw{animation:none;transform:rotate(-48deg);transition:transform .35s ease-in-out}
+.leaving .leg1{animation:step .48s ease-in-out alternate infinite}.leaving .leg2{animation:step .48s ease-in-out alternate-reverse infinite}
+.action{transition:background .2s ease,transform .15s ease,opacity .2s ease}
+@media (orientation:landscape) and (max-height:550px){.cat-hint{font-size:10px;margin:0}}
+@media(prefers-reduced-motion:reduce){.cat-breath,.purr-heart,.leaving .cat-breath{animation:none!important}.purring .purr-heart{opacity:.8}.cat-hint,.happy-eyes,.eyes{transition:none!important}}
 </style></head><body><main id="app">
 <div class="top"><span id="header">LPP / OSTATNIA ZMIANA</span><div class="languages" role="group" aria-label="Wybór języka"><button type="button" class="active" data-lang="pl" aria-pressed="true" aria-label="Polski">PL</button><button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська">UA</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div></div>
 <div aria-hidden="true" class="snow" style="left:12%;top:5%;width:3px;height:3px;animation-delay:-2s"></div><div aria-hidden="true" class="snow" style="left:85%;top:4%;width:4px;height:4px;animation-delay:-5s"></div><div aria-hidden="true" class="snow" style="left:30%;top:0;width:2px;height:2px;animation-delay:-3s"></div><div aria-hidden="true" class="snow" style="left:68%;top:10%;width:3px;height:3px;animation-delay:-6s"></div>
-<div class="scene" id="scene"><svg viewBox="0 0 360 295" role="img" aria-label="Denys" xmlns="http://www.w3.org/2000/svg"><defs>
+<div class="scene" id="scene"><button type="button" class="cat-touch" id="catTouch" aria-label="Pogłaszcz kotka" aria-describedby="catHint"><svg viewBox="0 0 360 295" role="img" aria-label="Denys" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="fur" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe2b1"/><stop offset=".5" stop-color="#efb578"/><stop offset="1" stop-color="#c88148"/></linearGradient><linearGradient id="cream" x2=".4" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#eac9a3"/></linearGradient><linearGradient id="vest" x2="1" y2="1"><stop stop-color="#ffad41"/><stop offset=".5" stop-color="#ff791c"/><stop offset="1" stop-color="#d94a0a"/></linearGradient><linearGradient id="reflect" x2="0" y2="1"><stop stop-color="#e5e8eb"/><stop offset=".5" stop-color="#afb8c0"/><stop offset="1" stop-color="#e2e5e8"/></linearGradient><radialGradient id="eye"><stop stop-color="#91683d"/><stop offset=".7" stop-color="#523722"/><stop offset="1" stop-color="#25201d"/></radialGradient><radialGradient id="light"><stop stop-color="#afc7dc" stop-opacity=".2"/><stop offset="1" stop-color="#afc7dc" stop-opacity="0"/></radialGradient></defs>
 <circle cx="180" cy="145" r="142" fill="url(#light)"/><g fill="#e1efff" opacity=".65"><circle cx="53" cy="77" r="2"/><circle cx="304" cy="97" r="2.5"/><circle cx="280" cy="36" r="1.5"/><circle cx="80" cy="32" r="1.3"/><circle cx="46" cy="204" r="1.7"/><circle cx="315" cy="192" r="1.4"/></g><g stroke="#edcd9c" stroke-width="1.5" stroke-linecap="round" opacity=".8"><path d="M56 126v14m-7-7h14M297 54v12m-6-6h12M268 153v8m-4-4h8"/></g><ellipse cx="180" cy="274" rx="117" ry="10" fill="#060d17" opacity=".35"/>
-<g class="character"><g class="tail"><path d="M229 242C267 263 307 234 287 203" fill="none" stroke="#ad7042" stroke-width="29" stroke-linecap="round"/><path d="M230 239C266 254 299 232 286 203" fill="none" stroke="url(#fur)" stroke-width="24" stroke-linecap="round"/><path d="M265 243l-7-17m29 4-17-7" stroke="#bc824d" stroke-width="6" stroke-linecap="round"/></g><g class="body">
+<g class="character"><g class="cat-breath"><g class="tail"><path d="M229 242C267 263 307 234 287 203" fill="none" stroke="#ad7042" stroke-width="29" stroke-linecap="round"/><path d="M230 239C266 254 299 232 286 203" fill="none" stroke="url(#fur)" stroke-width="24" stroke-linecap="round"/><path d="M265 243l-7-17m29 4-17-7" stroke="#bc824d" stroke-width="6" stroke-linecap="round"/></g><g class="body">
 <g class="leg1"><ellipse cx="153" cy="254" rx="26" ry="20" fill="url(#fur)"/><ellipse cx="151" cy="267" rx="28" ry="11" fill="url(#cream)"/><path d="M143 267v5m10-5v5" stroke="#cfac85" stroke-width="1.5" stroke-linecap="round"/></g><g class="leg2"><ellipse cx="207" cy="254" rx="26" ry="20" fill="url(#fur)"/><ellipse cx="209" cy="267" rx="28" ry="11" fill="url(#cream)"/><path d="M201 267v5m10-5v5" stroke="#cfac85" stroke-width="1.5" stroke-linecap="round"/></g>
 <ellipse cx="180" cy="213" rx="64" ry="49" fill="url(#fur)"/><ellipse cx="180" cy="211" rx="32" ry="44" fill="url(#cream)"/><path d="M128 173Q110 200 118 241Q140 255 174 253L175 207 150 178Z M232 173Q250 200 242 241Q218 255 186 253L185 207 210 178Z" fill="url(#vest)" stroke="#ae450e" stroke-width="1.5"/><path d="M117 219Q142 229 174 229L174 240Q142 240 118 230Z M186 229Q218 229 243 219L242 230Q218 240 186 240Z" fill="url(#reflect)" stroke="#c7cdd2" stroke-width=".6"/><path d="M131 180l26 29 18-10m54-19-26 29-18-10" fill="none" stroke="#ffce85" opacity=".75" stroke-width="1.8"/><path d="M175 213v38m10-38v38" stroke="#a9440d" stroke-width="2"/><path d="M131 242h26m46 0h26" stroke="#ffbc6a" stroke-width="1.5"/>
 <g class="paw"><path d="M131 218Q103 206 90 170" fill="none" stroke="#b37c4a" stroke-width="30" stroke-linecap="round"/><path d="M130 213Q105 201 90 168" fill="none" stroke="url(#fur)" stroke-width="26" stroke-linecap="round"/><g transform="rotate(-17 87 160)"><path d="M65 159Q61 146 69 136Q73 127 80 135Q87 122 95 135Q106 129 111 142Q118 154 109 173Q103 185 87 184Q66 182 65 159Z" fill="url(#cream)" stroke="#d4ab80"/><path d="M78 164Q79 153 89 153Q100 154 101 165Q97 175 89 175Q80 175 78 164Z" fill="#d89a92"/><ellipse cx="74" cy="147" rx="4" ry="6" fill="#d89a92"/><ellipse cx="85" cy="140" rx="4.5" ry="6" fill="#d89a92"/><ellipse cx="97" cy="142" rx="4.5" ry="6" fill="#d89a92"/><ellipse cx="106" cy="150" rx="3.7" ry="5" fill="#d89a92"/></g></g>
 <g class="badge"><path d="M209 181v9" stroke="#dfe4e8" stroke-width="2"/><rect x="189" y="188" width="43" height="31" rx="4" fill="#f3f5f8" stroke="#b8bec7"/><rect x="191" y="190" width="39" height="10" rx="2" fill="#315d94"/><text x="210.5" y="197.5" fill="#ffffff" font-size="7.5" font-weight="800" text-anchor="middle">LPP</text><text x="210.5" y="210.5" fill="#273747" font-size="10" font-weight="700" text-anchor="middle">Denys</text><path d="M199 215h23" stroke="#b0bdc9" stroke-width="1.3"/></g><g class="freepaw"><path d="M237 190Q251 214 239 231" stroke="url(#fur)" stroke-width="22" fill="none" stroke-linecap="round"/><ellipse cx="238" cy="233" rx="13" ry="15" fill="url(#cream)"/></g></g>
 <path d="M105 88Q88 53 96 24Q99 15 110 23Q139 38 151 59M209 58Q234 36 254 25Q264 18 265 32Q267 62 250 91" fill="url(#fur)" stroke="#d19a65" stroke-width="2" stroke-linejoin="round"/><path d="M105 36Q104 58 122 75L139 59ZM254 38Q236 45 222 62L247 76Z" fill="#d99890"/><path d="M106 52l8 13m136-14-6 14" stroke="#f4cba2" stroke-width="3" stroke-linecap="round"/>
 <path d="M180 48C135 46 99 69 94 109Q88 133 102 145L97 149 110 154 108 159 126 162Q146 180 180 181Q214 180 234 162L252 158 249 153 262 148 256 141Q272 114 257 86Q231 48 180 48Z" fill="url(#fur)" stroke="#d19a65" stroke-width="1.5"/><path d="M159 51q1 14 10 23m11-25v25m21-23q-1 14-10 23M98 108l16 9m-19 6 14 5m149-20-15 9m18 6-14 5" stroke="#c58a50" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M111 139Q116 119 141 124Q160 127 180 138Q200 127 220 124Q245 119 250 139Q232 175 180 176Q128 175 111 139Z" fill="url(#cream)"/>
-<g class="eyes"><ellipse cx="140" cy="109" rx="19" ry="23" fill="#704a31"/><ellipse cx="220" cy="109" rx="19" ry="23" fill="#704a31"/><ellipse cx="140" cy="109" rx="16" ry="20" fill="url(#eye)"/><ellipse cx="220" cy="109" rx="16" ry="20" fill="url(#eye)"/><ellipse cx="135" cy="101" rx="6" ry="8" fill="#fffae9"/><ellipse cx="215" cy="101" rx="6" ry="8" fill="#fffae9"/><circle cx="147" cy="118" r="3" fill="#dfb771"/><circle cx="227" cy="118" r="3" fill="#dfb771"/></g><path d="M128 80q10-6 20-1m64 0q10-6 20 1" stroke="#b57b48" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="120" cy="136" rx="11" ry="5" fill="#e5a099" opacity=".65"/><ellipse cx="240" cy="136" rx="11" ry="5" fill="#e5a099" opacity=".65"/><path d="M169 137Q180 132 191 137Q189 145 180 148Q171 145 169 137Z" fill="#b87976"/><ellipse cx="178" cy="137" rx="5" ry="1.8" fill="#e5b3a5"/><path d="M180 148v3q-10 13-21 1m21-1q10 13 21 1" stroke="#805849" stroke-width="2.5" stroke-linecap="round" fill="none"/><g stroke="#fff1d7" stroke-width="1.8" stroke-linecap="round"><path d="M121 143Q100 134 85 137M120 150Q98 148 82 155M239 143Q260 134 275 137M240 150Q262 148 278 155"/></g></g></svg></div>
+<g class="eyes"><ellipse cx="140" cy="109" rx="19" ry="23" fill="#704a31"/><ellipse cx="220" cy="109" rx="19" ry="23" fill="#704a31"/><ellipse cx="140" cy="109" rx="16" ry="20" fill="url(#eye)"/><ellipse cx="220" cy="109" rx="16" ry="20" fill="url(#eye)"/><ellipse cx="135" cy="101" rx="6" ry="8" fill="#fffae9"/><ellipse cx="215" cy="101" rx="6" ry="8" fill="#fffae9"/><circle cx="147" cy="118" r="3" fill="#dfb771"/><circle cx="227" cy="118" r="3" fill="#dfb771"/></g><g class="happy-eyes" fill="none" stroke="#67462f" stroke-width="4.5" stroke-linecap="round"><path d="M123 111Q140 94 157 111 M203 111Q220 94 237 111"/></g><path d="M128 80q10-6 20-1m64 0q10-6 20 1" stroke="#b57b48" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="120" cy="136" rx="11" ry="5" fill="#e5a099" opacity=".65"/><ellipse cx="240" cy="136" rx="11" ry="5" fill="#e5a099" opacity=".65"/><path d="M169 137Q180 132 191 137Q189 145 180 148Q171 145 169 137Z" fill="#b87976"/><ellipse cx="178" cy="137" rx="5" ry="1.8" fill="#e5b3a5"/><path d="M180 148v3q-10 13-21 1m21-1q10 13 21 1" stroke="#805849" stroke-width="2.5" stroke-linecap="round" fill="none"/><g stroke="#fff1d7" stroke-width="1.8" stroke-linecap="round"><path d="M121 143Q100 134 85 137M120 150Q98 148 82 155M239 143Q260 134 275 137M240 150Q262 148 278 155"/></g></g></g><g fill="#f3b4a2" aria-hidden="true"><path class="purr-heart" d="M280 103C258 89 265 76 276 85Q284 72 293 82Q303 92 280 103Z"/><path class="purr-heart second" d="M63 63C48 53 53 43 61 49Q67 40 73 47Q80 55 63 63Z"/></g></svg></button><div class="cat-hint" id="catHint" aria-live="polite">Pogłaszcz kotka 🐾</div></div>
 <div class="report" id="report" tabindex="-1" role="region" aria-labelledby="reportHeading"><div class="seal" aria-hidden="true">✓</div><div class="receipt"><div class="receipt-head"><span id="reportHeading" data-t="report">RAPORT ZE ZMIANY</span><span data-t="number">NR 001</span></div><div class="employee"><span data-t="employee">Pracownik</span><strong>Denys Sofiienko</strong></div><div class="task"><span class="check" aria-hidden="true">✓</span><span data-t="task1">Identyfikator oddany</span></div><div class="task"><span class="check" aria-hidden="true">✓</span><span data-t="task2">Norma wykonana</span></div><div class="task"><span class="check" aria-hidden="true">✓</span><span data-t="task3">Uściski dla całej ekipy przekazane</span></div><div class="task"><span class="check" aria-hidden="true">✓</span><span data-t="task4">Kotek wypuszczony na wolność 🐾</span></div><div class="receipt-foot"><span data-t="statusLabel">STATUS</span><strong data-t="mission">Misja wykonana</strong></div></div></div>
 <section class="content" aria-labelledby="title"><div class="eyebrow" id="eyebrow">TO, CO DOBRE, ZOSTAJE Z NAMI</div><div aria-live="polite"><h1 id="title">Dziękuję za wspólne zmiany!</h1><p id="message">Za żarty, wsparcie i wszystkie chwile, dzięki którym zwykłe dni w pracy stawały się wyjątkowe.</p></div><div id="signature" style="display:none;margin-bottom:24px"><div class="signature" data-t="signature">Serdecznie pozdrawiam,</div><div class="signed">Denys</div><div style="font-size:13px;color:#e4c69b">♥</div></div><button type="button" class="action" id="action">Zakończ ostatnią zmianę →</button><div class="status" id="status" aria-live="polite">● &nbsp; JESZCZE NA ZMIANIE</div><div class="year">❄ &nbsp; 2026</div>
-</section><noscript><style>.action,.languages{display:none!important}</style><p class="no-script">Włącz JavaScript, aby zobaczyć animację i zmieniać język. / Увімкніть JavaScript для анімації. / Enable JavaScript for the animation.</p></noscript></main><script>
+</section>
+<section id="special" aria-labelledby="letterHeading" hidden>
+<div class="letter-kicker" data-t="letterKicker">OSTATNIA ZMIANA · SPECJALNA WIADOMOŚĆ</div>
+<svg class="envelope" viewBox="0 0 280 165" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<circle cx="140" cy="85" r="70" fill="#fff" opacity=".025"/><circle cx="140" cy="85" r="55" fill="#fff" opacity=".035"/>
+<g stroke="#e8c89c" stroke-width="1.5" stroke-linecap="round"><path d="M47 48v10m-5-5h10M232 91v12m-6-6h12"/></g>
+<g transform="translate(78 49)"><rect width="124" height="85" rx="8" fill="#dfbd8d"/>
+<g class="closed-art"><path d="M1 80L62 30L123 80" fill="#efd5af" stroke="#c6a67c" stroke-width="1.5"/><path d="M1 5L62 53L123 5" fill="#f7e4c4" stroke="#c6a67c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="62" cy="49" r="14" fill="#c56c47"/><g fill="#fbe0bc"><ellipse cx="62" cy="53" rx="5.5" ry="4"/><circle cx="54" cy="46" r="2.6"/><circle cx="60" cy="42" r="2.6"/><circle cx="66" cy="42" r="2.6"/><circle cx="71" cy="46" r="2.6"/></g></g>
+<g class="open-art"><path d="M1 5L62 -37L123 5" fill="#d2af80"/><rect x="12" y="-25" width="100" height="84" rx="5" fill="#fff5df"/><g transform="translate(62 -5)" fill="#b8794e"><ellipse cy="8" rx="9" ry="7"/><ellipse cx="-11" cy="-4" rx="4" ry="5" transform="rotate(-20 -11 -4)"/><ellipse cx="-4" cy="-10" rx="3.8" ry="5"/><ellipse cx="5" cy="-10" rx="3.8" ry="5"/><ellipse cx="12" cy="-3" rx="4" ry="5" transform="rotate(20 12 -3)"/></g><path d="M24 25H100M24 34H100" stroke="#dac6a8" stroke-width="2" stroke-linecap="round"/><path d="M1 5L62 49L123 5V78H1Z" fill="#efd5af"/><path d="M1 78L62 35L123 78" fill="#f3d9b4" stroke="#d3b58d" stroke-width="1.2"/></g></g></svg>
+<h2 id="letterHeading" data-t="letterHeading">Specjalnie dla mojej brygadzistki</h2>
+<p id="letterIntro" data-t="letterIntro">Nie mogłem odejść bez kilku słów specjalnie dla Ciebie.</p>
+<div id="letterPaper" class="letter-paper" hidden><p class="letter-line" data-t="letterLine1">Od dziś jestem niezależnym kotem.</p><p data-t="letterLine2">Proszę mnie już nie szukać na sorterze. 🐾</p><div class="letter-sign">Denys Sofiienko</div></div>
+<button type="button" class="action" id="letterToggle" aria-controls="letterPaper" aria-expanded="false">Otwórz wiadomość 💌</button>
+</section><noscript><style>.action,.languages,.cat-hint{display:none!important}.cat-touch{pointer-events:none}</style><p class="no-script">Włącz JavaScript, aby zobaczyć animację i zmieniać język. / Увімкніть JavaScript для анімації. / Enable JavaScript for the animation.</p></noscript></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const scene=$('scene'),report=$('report'),button=$('action'),signature=$('signature');
 const dict={
 pl:{header:'LPP / OSTATNIA ZMIANA',eyebrow:'TO, CO DOBRE, ZOSTAJE Z NAMI',title:'Dziękuję za wspólne zmiany!',text:'Za żarty, wsparcie i wszystkie chwile, dzięki którym zwykłe dni w pracy stawały się wyjątkowe.',start:'Zakończ ostatnią zmianę →',working:'●   JESZCZE NA ZMIANIE',ending:'Kończenie zmiany…',taking:'○   ODDAJĘ IDENTYFIKATOR',bye:'Pa, pa, ekipo!',byeText:'Trzymajcie się. Jeszcze się zobaczymy!',byeStatus:'♡   DO ZOBACZENIA',report:'RAPORT ZE ZMIANY',number:'NR 001',statusLabel:'STATUS',employee:'Pracownik',task1:'Identyfikator oddany',task2:'Norma wykonana',task3:'Uściski dla całej ekipy przekazane',task4:'Kotek wypuszczony na wolność 🐾',mission:'Misja wykonana',finalEyebrow:'DO ZOBACZENIA POZA MAGAZYNEM',finalTitle:'Dziękuję za wspólną pracę!',finalText:'Życzę Wam lekkich zmian i długich przerw!',completed:'✓   OSTATNIA ZMIANA ZAKOŃCZONA',generating:'Tworzenie raportu…',signature:'Serdecznie pozdrawiam,',replay:'↻  Pożegnaj kotka jeszcze raz',language:'Wybór języka',cat:'Kotek Denys w pomarańczowej kamizelce'},
 uk:{header:'LPP / ОСТАННЯ ЗМІНА',eyebrow:'УСЕ ХОРОШЕ ЗАЛИШАЄТЬСЯ З НАМИ',title:'Дякую за спільні зміни!',text:'За жарти, підтримку та всі ті моменти, які зробили звичайні робочі дні особливими.',start:'Завершити останню зміну →',working:'●   ЩЕ НА ЗМІНІ',ending:'Завершення зміни…',taking:'○   ЗДАЮ БЕЙДЖИК',bye:'Па-па, колеги!',byeText:'Бережіть себе. Ще побачимось!',byeStatus:'♡   ДО ЗУСТРІЧІ',report:'ЗВІТ ПРО ЗМІНУ',number:'№ 001',statusLabel:'СТАТУС',employee:'Працівник',task1:'Бейджик здано',task2:'Норму виконано',task3:'Колегам передано обійми',task4:'Котика випущено на волю 🐾',mission:'Місію виконано',finalEyebrow:'ПОБАЧИМОСЬ ЗА МЕЖАМИ СКЛАДУ',finalTitle:'Дякую за спільну роботу!',finalText:'Нехай ваші зміни будуть легкими, а перерви — довгими!',completed:'✓   ОСТАННЯ ЗМІНА ЗАВЕРШЕНА',generating:'Формуємо звіт…',signature:'З теплом та повагою,',replay:'↻  Провести котика ще раз',language:'Вибір мови',cat:'Котик Denys у помаранчевій камізельці'},
 en:{header:'LPP / THE LAST SHIFT',eyebrow:'THE GOOD MEMORIES STAY WITH US',title:'Thank you for all our shifts together!',text:'For the laughs, the support, and all the little moments that made ordinary workdays special.',start:'Finish the last shift →',working:'●   STILL ON SHIFT',ending:'Finishing the shift…',taking:'○   RETURNING MY ID BADGE',bye:'Bye-bye, team!',byeText:'Take care. See you around!',byeStatus:'♡   SEE YOU AGAIN',report:'SHIFT REPORT',number:'NO. 001',statusLabel:'STATUS',employee:'Employee',task1:'ID badge returned',task2:'Work target met',task3:'Hugs delivered to the team',task4:'Kitty set free 🐾',mission:'Mission accomplished',finalEyebrow:'SEE YOU OUTSIDE THE WAREHOUSE',finalTitle:'Thank you for working with me!',finalText:'May your shifts be easy and your breaks be long!',completed:'✓   LAST SHIFT COMPLETED',generating:'Generating report…',signature:'With warm regards,',replay:'↻  Say goodbye to the kitty again',language:'Language selection',cat:'Denys the cat in an orange vest'}};
 let lang='pl',phase='idle';
+
+Object.assign(dict.pl,{letterKicker:'OSTATNIA ZMIANA · SPECJALNA WIADOMOŚĆ',letterHeading:'Specjalnie dla mojej brygadzistki',letterIntro:'Nie mogłem odejść bez kilku słów specjalnie dla Ciebie.',letterLine1:'Od dziś jestem niezależnym kotem.',letterLine2:'Proszę mnie już nie szukać na sorterze. 🐾',letterOpen:'Otwórz wiadomość 💌',letterClose:'Zamknij wiadomość'});
+Object.assign(dict.uk,{letterKicker:'ОСТАННЯ ЗМІНА · ОСОБЛИВЕ ПОСЛАННЯ',letterHeading:'Спеціально для моєї бригадистки',letterIntro:'Не міг піти, не залишивши кілька слів спеціально для тебе.',letterLine1:'Відсьогодні я незалежний кіт.',letterLine2:'Прошу більше не шукати мене на сортері. 🐾',letterOpen:'Відкрити послання 💌',letterClose:'Закрити послання'});
+Object.assign(dict.en,{letterKicker:'THE LAST SHIFT · SPECIAL MESSAGE',letterHeading:'Especially for my team leader',letterIntro:'I couldn’t leave without a few words just for you.',letterLine1:'As of today, I am an independent cat.',letterLine2:'Please don’t look for me at the sorter anymore. 🐾',letterOpen:'Open message 💌',letterClose:'Close message'});
+
+Object.assign(dict.pl,{pet:'Pogłaszcz kotka 🐾',purring:'Mrrr… 🧡',petLabel:'Pogłaszcz kotka, aby zamruczał'});
+Object.assign(dict.uk,{pet:'Погладь котика 🐾',purring:'Мур-р-р… 🧡',petLabel:'Погладь котика, щоб він замуркотів'});
+Object.assign(dict.en,{pet:'Pet the kitty 🐾',purring:'Purrr… 🧡',petLabel:'Pet the kitty to hear it purr'});
+const catTouch=$('catTouch'),catHint=$('catHint');
+let audioContext=null,purrBuffer=null,purrSource=null,purrGain=null,purrTimer=null,purrActive=false,purrToken=0;
+// Original synthetic purr: quiet, low, rhythmically pulsing filtered noise.
+function makePurr(ctx){
+ const rate=ctx.sampleRate,duration=2.8,length=Math.floor(rate*duration),buffer=ctx.createBuffer(1,length,rate),data=buffer.getChannelData(0);
+ let low=0,mid=0,phaseAngle=0,seed=18271;
+ for(let i=0;i<length;i++){
+  const t=i/rate;seed=(Math.imul(seed,1664525)+1013904223)>>>0;const noise=seed/2147483648-1;
+  low+=(noise-low)*.042;mid+=(noise-mid)*.14;
+  const rateHz=25.5+1.6*Math.sin(2*Math.PI*.72*t)+.55*Math.sin(2*Math.PI*2.1*t);
+  phaseAngle+=2*Math.PI*rateHz/rate;
+  const cycle=.22+.78*Math.pow(.5+.5*Math.sin(phaseAngle),2);
+  const breath=.65+.35*Math.sin(2*Math.PI*.75*t+.6);
+  const envelope=Math.min(1,t/.27,Math.max(0,(duration-t)/.55));
+  data[i]=envelope*breath*cycle*(.55*low+.25*mid+.075*Math.sin(2*phaseAngle)+.045*Math.sin(4*phaseAngle));
+ }
+ return buffer;
+}
+function stopPurr(){
+ purrToken++;clearTimeout(purrTimer);purrTimer=null;purrActive=false;scene.classList.remove('purring');
+ if(purrSource){try{purrGain.gain.cancelScheduledValues(audioContext.currentTime);purrGain.gain.setTargetAtTime(0,audioContext.currentTime,.025);purrSource.stop(audioContext.currentTime+.12)}catch(e){}purrSource=null;purrGain=null;}
+}
+function renderPet(){const t=dict[lang];catTouch.disabled=phase!=='idle';catTouch.setAttribute('aria-label',t.petLabel);setText(catHint,purrActive?t.purring:phase==='idle'?t.pet:'');}
+function petCat(){
+ if(phase!=='idle'||purrActive)return;
+ purrActive=true;const token=++purrToken;scene.classList.add('purring');renderPet();
+ purrTimer=setTimeout(()=>{if(token===purrToken){stopPurr();renderPet()}},3000);
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  if(!audioContext)audioContext=new Audio();
+  const ready=audioContext.state==='running'?Promise.resolve():audioContext.resume();
+  Promise.resolve(ready).then(()=>{
+   if(token!==purrToken||!purrActive||phase!=='idle'||document.hidden)return;
+   if(!purrBuffer)purrBuffer=makePurr(audioContext);
+   const source=audioContext.createBufferSource(),gain=audioContext.createGain();
+   source.buffer=purrBuffer;gain.gain.value=.24;source.connect(gain);gain.connect(audioContext.destination);
+   purrSource=source;purrGain=gain;
+   source.onended=()=>{try{source.disconnect();gain.disconnect()}catch(e){}if(purrSource===source){purrSource=null;purrGain=null}};
+   source.start();
+  }).catch(()=>{});
+ }catch(e){} // Visual reaction remains available without audio support.
+}
+catTouch.addEventListener('click',petCat);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPurr();renderPet()}});
+window.addEventListener('pagehide',stopPurr);
+
+let letterOpened=false;
+const special=$('special'),letterToggle=$('letterToggle'),letterPaper=$('letterPaper'),letterIntro=$('letterIntro');
+function renderLetter(){special.hidden=phase!=='done';letterPaper.hidden=!letterOpened;letterIntro.hidden=letterOpened;special.classList.toggle('is-open',letterOpened);letterToggle.setAttribute('aria-expanded',String(letterOpened));setText(letterToggle,letterOpened?dict[lang].letterClose:dict[lang].letterOpen)}
+letterToggle.addEventListener('click',()=>{if(phase!=='done')return;letterOpened=!letterOpened;renderLetter();if(letterOpened)reveal(letterPaper)});
+
 const languageButtons=document.querySelectorAll('[data-lang]');
 const translated=document.querySelectorAll('[data-t]');
 function each(nodes,fn){Array.prototype.forEach.call(nodes,fn)}
@@ -87,16 +215,16 @@ function render(){
  each(languageButtons,e=>{const selected=e.getAttribute('data-lang')===lang;if(selected)e.classList.add('active');else e.classList.remove('active');e.setAttribute('aria-pressed',String(selected))});
  const final=phase==='report'||phase==='done',goodbye=phase==='bye'||phase==='leaving';
  setText($('eyebrow'),final?t.finalEyebrow:t.eyebrow);setText($('title'),final?t.finalTitle:goodbye?t.bye:t.title);setText($('message'),final?t.finalText:goodbye?t.byeText:t.text);setText($('status'),final?t.completed:goodbye?t.byeStatus:phase==='taking'?t.taking:t.working);
- setText(button,phase==='idle'?t.start:phase==='done'?t.replay:phase==='report'?t.generating:t.ending);button.disabled=phase!=='idle'&&phase!=='done';
+ setText(button,phase==='idle'?t.start:phase==='done'?t.replay:phase==='report'?t.generating:t.ending);button.disabled=phase!=='idle'&&phase!=='done';renderLetter();renderPet();
 }
 function reveal(el){const rect=el.getBoundingClientRect();const height=window.innerHeight||document.documentElement.clientHeight;if(rect.top<0||rect.top>=height-40){try{el.scrollIntoView({block:'start',behavior:'auto'})}catch(e){el.scrollIntoView(true)}}}
 function focusSafely(el){try{el.focus({preventScroll:true})}catch(e){el.focus()}}
 let keyboardStart=false;
 each(languageButtons,e=>e.addEventListener('click',()=>{const next=e.getAttribute('data-lang');if(Object.prototype.hasOwnProperty.call(dict,next)){lang=next;render()}}));
 button.addEventListener('click',event=>{
- if(phase==='done'){phase='idle';scene.className='scene';scene.style.display='';report.className='report';signature.style.display='none';signature.style.animation='none';render();reveal(scene);return}
+ if(phase==='done'){phase='idle';letterOpened=false;scene.className='scene';scene.style.display='';report.className='report';signature.style.display='none';signature.style.animation='none';render();reveal(scene);return}
  if(phase!=='idle')return;
- keyboardStart=event.detail===0;
+ keyboardStart=event.detail===0;stopPurr();
  phase='taking';scene.className='scene taking';render();
  const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const delay=n=>reduced?Math.min(120,Math.round(n/10)):n;
